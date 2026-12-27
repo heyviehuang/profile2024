@@ -502,6 +502,9 @@
     };
 
     $(function () {
+        if (window.AOS) {
+            window.AOS.init();
+        }
         site.init();
     });
 }(jQuery));

@@ -3,36 +3,48 @@
     "LIST11": {
       "title_en-first": "品牌官網",
       "title_en-rest": "WordPress",
-      "title_zh": "以品牌調性為基礎規劃頁面視覺與資訊編排\n強化產品特色與整體瀏覽體驗",
+      "title_zh": "依據不同餐飲品牌的定位與視覺調性\n規劃網站版面、資訊層次與內容呈現\n打造兼具品牌特色與良好瀏覽體驗的網站",
       "items": [
         {
           "title": "品牌官網 01",
           "coverImage": "/img/jtfs01.png",
-          "link": "https://sarabeth.com.tw/",
+          "link": "https://heyviehuang.github.io/SARAB_JT/",
           "description": ""
         },
         {
           "title": "品牌官網 02",
           "coverImage": "/img/jtfs02.png",
-          "link": "https://kimukatsu.com.tw/",
+          "link": "https://heyviehuang.github.io/KATSU_JT/",
           "description": ""
         },
         {
           "title": "品牌官網 03",
           "coverImage": "/img/jtfs03.png",
-          "link": "https://ladynara.com.tw/",
+          "link": "https://heyviehuang.github.io/CX_JT/",
           "description": ""
         },
         {
           "title": "品牌官網 04",
           "coverImage": "/img/jtfs04.png",
-          "link": "https://tokyo-sundubu.com.tw/",
+          "link": "https://heyviehuang.github.io/APNR_JT/",
           "description": ""
         },
         {
           "title": "品牌官網 05",
           "coverImage": "/img/jtfs05.png",
-          "link": "https://nara.com.tw/",
+          "link": "https://heyviehuang.github.io/LDNR_JT/",
+          "description": ""
+        },
+        {
+          "title": "品牌官網 06",
+          "coverImage": "/img/jtfs06.png",
+          "link": "https://heyviehuang.github.io/NR_JT/",
+          "description": ""
+        },
+        {
+          "title": "品牌官網 07",
+          "coverImage": "/img/jtfs07.png",
+          "link": "https://heyviehuang.github.io/TOKYO_JT/",
           "description": ""
         }
       ]
