@@ -58,27 +58,18 @@
                 section.classList.add("is-video-playing");
             };
 
+            // Keep the native HTML autoplay attributes in control.
+            // Safari/iOS may reject an extra scripted play() call during page initialization.
             video.muted = true;
             video.defaultMuted = true;
             video.playsInline = true;
+            video.autoplay = true;
 
             video.addEventListener("playing", showVideo);
             video.addEventListener("pause", showPoster);
             video.addEventListener("error", showPoster);
 
-            // Try muted autoplay once. Some mobile browsers may reject it.
-            const tryAutoplay = function () {
-                try {
-                    const playRequest = video.play();
-                    if (playRequest && typeof playRequest.catch === "function") {
-                        playRequest.catch(showPoster);
-                    }
-                } catch (error) {
-                    showPoster();
-                }
-            };
-
-            // A real user gesture can start playback when autoplay is blocked.
+            // Preserve a user-gesture fallback when native autoplay is blocked.
             section.addEventListener("click", function (event) {
                 if (event.target.closest("a, button")) {
                     return;
@@ -101,8 +92,6 @@
                     showPoster();
                 }
             });
-
-            tryAutoplay();
         },
 
         initRouteLoader() {
