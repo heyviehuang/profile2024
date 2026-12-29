@@ -1,3 +1,4 @@
+```javascript
 (function ($) {
     "use strict";
 
@@ -50,6 +51,55 @@
                 return;
             }
 
+            // TEMP: Mobile hero video diagnostics. Remove after troubleshooting.
+            const isMobileView = window.matchMedia &&
+                (window.matchMedia("(max-width: 768px)").matches ||
+                    window.matchMedia("(pointer: coarse)").matches);
+
+            let debugPanel = null;
+
+            const logVideo = function (message) {
+                if (!debugPanel) {
+                    return;
+                }
+
+                const timestamp = new Date().toLocaleTimeString();
+                debugPanel.textContent += "[" + timestamp + "] " + message + "\n";
+                debugPanel.scrollTop = debugPanel.scrollHeight;
+            };
+
+            if (isMobileView) {
+                debugPanel = document.createElement("pre");
+                debugPanel.id = "hero-video-debug";
+                debugPanel.style.cssText = [
+                    "position:fixed",
+                    "z-index:999999",
+                    "left:10px",
+                    "right:10px",
+                    "bottom:10px",
+                    "max-height:40vh",
+                    "overflow:auto",
+                    "margin:0",
+                    "padding:12px",
+                    "border-radius:8px",
+                    "background:rgba(0,0,0,.88)",
+                    "color:#00ff90",
+                    "font:11px/1.5 monospace",
+                    "white-space:pre-wrap",
+                    "overflow-wrap:anywhere",
+                    "pointer-events:none"
+                ].join(";");
+
+                document.body.appendChild(debugPanel);
+
+                logVideo("Hero video diagnostic started");
+                logVideo("src: " + (video.currentSrc || video.src || "(empty)"));
+                logVideo("muted: " + video.muted);
+                logVideo("playsInline: " + video.playsInline);
+                logVideo("readyState: " + video.readyState);
+                logVideo("networkState: " + video.networkState);
+            }
+
             const showPoster = function () {
                 section.classList.remove("is-video-playing");
             };
@@ -61,10 +111,68 @@
             video.defaultMuted = true;
             video.playsInline = true;
 
+            const logMediaState = function (eventName) {
+                logVideo(
+                    eventName +
+                    " | readyState: " + video.readyState +
+                    " | networkState: " + video.networkState +
+                    " | paused: " + video.paused +
+                    " | currentTime: " + video.currentTime.toFixed(2)
+                );
+
+                if (video.error) {
+                    logVideo(
+                        "MediaError code: " + video.error.code +
+                        " | message: " + (video.error.message || "(no message)")
+                    );
+                }
+            };
+
+            [
+                "loadstart",
+                "loadedmetadata",
+                "loadeddata",
+                "canplay",
+                "playing",
+                "pause",
+                "waiting",
+                "stalled",
+                "suspend",
+                "emptied",
+                "abort",
+                "ended",
+                "error"
+            ].forEach(function (eventName) {
+                video.addEventListener(eventName, function () {
+                    logMediaState(eventName);
+                });
+            });
+
             const playVideo = function () {
-                const playRequest = video.play();
-                if (playRequest && typeof playRequest.catch === "function") {
-                    playRequest.catch(showPoster);
+                logMediaState("play() requested");
+
+                try {
+                    const playRequest = video.play();
+
+                    if (playRequest && typeof playRequest.then === "function") {
+                        playRequest.then(function () {
+                            logVideo("play() promise: resolved");
+                        }).catch(function (error) {
+                            logVideo(
+                                "play() promise: REJECTED" +
+                                " | name: " + (error && error.name ? error.name : "unknown") +
+                                " | message: " + (error && error.message ? error.message : String(error))
+                            );
+                            showPoster();
+                        });
+                    }
+                } catch (error) {
+                    logVideo(
+                        "play() threw an error" +
+                        " | name: " + (error && error.name ? error.name : "unknown") +
+                        " | message: " + (error && error.message ? error.message : String(error))
+                    );
+                    showPoster();
                 }
             };
 
@@ -543,3 +651,4 @@
         site.init();
     });
 }(jQuery));
+```
