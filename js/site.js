@@ -1,4 +1,3 @@
-```javascript
 (function ($) {
     "use strict";
 
@@ -651,4 +650,3 @@
         site.init();
     });
 }(jQuery));
-```
