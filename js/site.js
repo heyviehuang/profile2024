@@ -73,17 +73,6 @@
             video.addEventListener("error", showPoster);
             video.addEventListener("canplay", playVideo, { once: true });
             document.addEventListener("heroVideo:ready", playVideo);
-            section.addEventListener("click", function (event) {
-                if (section.classList.contains("is-video-playing")) {
-                    return;
-                }
-
-                if (event.target.closest("a, button, input, select, textarea, [role='button']")) {
-                    return;
-                }
-
-                playVideo();
-            });
             playVideo();
         },
 
