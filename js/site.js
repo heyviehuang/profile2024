@@ -22,6 +22,7 @@
         init() {
             this.cacheDom();
             this.initRouteLoader();
+            this.initHeroVideo();
             this.bindScrollTopLinks();
             this.bindBackToTop();
             this.bindPageTransitions();
@@ -39,6 +40,40 @@
             this.$body = $("body");
             this.$menu = $("#menu");
             this.$backToTop = $(".btnTop");
+        },
+
+        initHeroVideo() {
+            const video = document.getElementById("myVideo");
+            const section = document.getElementById("section1");
+
+            if (!video || !section) {
+                return;
+            }
+
+            const showPoster = function () {
+                section.classList.remove("is-video-playing");
+            };
+            const showVideo = function () {
+                section.classList.add("is-video-playing");
+            };
+
+            video.muted = true;
+            video.defaultMuted = true;
+            video.playsInline = true;
+
+            const playVideo = function () {
+                const playRequest = video.play();
+                if (playRequest && typeof playRequest.catch === "function") {
+                    playRequest.catch(showPoster);
+                }
+            };
+
+            video.addEventListener("playing", showVideo);
+            video.addEventListener("pause", showPoster);
+            video.addEventListener("error", showPoster);
+            video.addEventListener("canplay", playVideo, { once: true });
+            document.addEventListener("heroVideo:ready", playVideo);
+            playVideo();
         },
 
         initRouteLoader() {

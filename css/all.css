@@ -1014,6 +1014,21 @@ button {
   /*cover video background */
 }
 
+.index #section1 .hero-video-poster {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+#section1.is-video-playing .hero-video-poster {
+  opacity: 0;
+}
+
 /* Layer with position absolute in order to have it over the video
 * --------------------------------------- */
 #section1 .layer {

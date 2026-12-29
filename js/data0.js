@@ -46,9 +46,8 @@ $(document).ready(function () {
             syncNavTheme(anchorLink);
         },
         afterRender: function () {
-            //playing the video
-            $('video').get(0).play();
             syncNavTheme();
+            $(document).trigger('heroVideo:ready');
         }
     });
 });
